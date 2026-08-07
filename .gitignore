@@ -1,0 +1,18 @@
+# Build output
+public
+.quartz-cache
+.quartz/
+tsconfig.tsbuildinfo
+quartz/cli/tui/dist/
+.turbo/
+prof
+
+# Dependencies
+node_modules
+
+# Editor and OS
+.DS_Store
+.obsidian
+
+# Private notes: anything in here is never built and never committed
+private/

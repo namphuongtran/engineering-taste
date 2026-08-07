@@ -1,0 +1,44 @@
+name: Check notes
+
+# A cross-linked garden rots silently: a broken wikilink is invisible until
+# someone clicks it, and an orphan note is invisible forever. This runs on
+# every push and pull request, plus weekly to catch external link rot.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1" # Monday 06:00 UTC
+  workflow_dispatch:
+
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      # Wikilinks, filenames, note shape, orphans.
+      - name: Check notes
+        run: node scripts/check-notes.mjs
+
+      # The build is itself a check: a bad config or an unparseable note fails here.
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Quartz plugins
+        run: npx quartz plugin install --from-config
+      - name: Build Quartz
+        run: npx quartz build
+
+      # External links, on the built HTML. Failures here are informational:
+      # other people's sites go down, and that is not a reason to block a commit.
+      - name: Check external links
+        continue-on-error: true
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --exclude-mail --accept 200,206,429 'public/**/*.html'
+          fail: true
