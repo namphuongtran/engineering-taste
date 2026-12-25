@@ -4,7 +4,7 @@ tags:
   - index
   - architecture
 created: 2026-08-07
-modified: 2026-08-07
+modified: 2026-12-25
 ---
 
 > Architecture is the set of decisions that are expensive to reverse. Everything else is
@@ -18,6 +18,7 @@ undo is expensive.
 
 - [[vertical-slice]] — organise by feature, not by technical layer.
 - [[event-driven]] — when to let services talk through facts instead of calls.
+- [[design-from-the-failure]]: availability starts with what breaks, not with replicas.
 
 ## Related
 
